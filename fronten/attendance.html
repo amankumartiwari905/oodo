@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance - Dayflow HRMS</title>
+
+  <!-- Tailwind (optional) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Your custom styles and JS -->
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1 class="logo">DAYFLOW <span class="accent">HRMS</span></h1>
+      <!-- hidden until user actually logs in -->
+      <div id="userIndicator" class="badge-pill hidden">
+        Logged in as: <span id="activeRole"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-profile">
+        <div class="avatar-circle">JD</div>
+        <h3 id="roleTitle" class="sidebar-role"></h3>
+        <p class="sidebar-helper">Track your workday in real time.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-btn">📊 Overview</a>
+        <a href="attendance.html" class="sidebar-btn active">📅 Attendance</a>
+        <a href="leave.html" class="sidebar-btn">✉️ Leave</a>
+        <a href="payroll.html" class="sidebar-btn">💰 Payroll</a>
+      </nav>
+
+      <button id="signOut" class="sidebar-signout">Sign out</button>
+    </aside>
+
+    <main class="main-content">
+      <section>
+        <h2 class="section-title">Attendance tracking</h2>
+
+        <article class="card attendance-card">
+          <div class="attendance-header">
+            <div>
+              <p class="muted">Current time</p>
+              <p id="clock" class="clock-display">--:--:--</p>
+            </div>
+            <div class="attendance-status">
+              <span class="muted">Today</span>
+              <span class="status-badge present" id="attendanceBadge">
+                Present
+              </span>
+            </div>
+          </div>
+
+          <div class="attendance-actions">
+            <button class="action-btn" id="btnClockIn">Clock in</button>
+            <button class="action-btn danger" id="btnClockOut">Clock out</button>
+          </div>
+
+          <div class="attendance-meta">
+            <div>
+              <p class="muted-small">First clock‑in</p>
+              <p class="meta-value" id="firstIn">--:--</p>
+            </div>
+            <div>
+              <p class="muted-small">Last clock‑out</p>
+              <p class="meta-value" id="lastOut">--:--</p>
+            </div>
+            <div>
+              <p class="muted-small">Total hours</p>
+              <p class="meta-value" id="totalHours">0h 00m</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

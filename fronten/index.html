@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dayflow HRMS – Login</title>
+
+  <!-- Optional Tailwind (remove if not needed elsewhere) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <div class="background-orbit"></div>
+
+  <header class="top-bar">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo">DF</div>
+        <div class="brand-text">
+          <span class="brand-title">Dayflow</span>
+          <span class="brand-subtitle">Human Resource Suite</span>
+        </div>
+      </div>
+
+      <!-- Hidden by default; JS will show it only after login -->
+      <div id="userIndicator" class="badge-pill hidden">
+        Logged in as: <span id="activeRole"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-panel glass-card">
+      <div class="auth-header">
+        <p class="eyebrow">Sign in</p>
+        <h1 class="auth-title">Welcome back 👋</h1>
+        <p class="auth-subtitle">
+          Access your attendance, leaves and payroll in a single, calm dashboard.
+        </p>
+      </div>
+
+      <!-- Email login form -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-field">
+          <label for="email">Work email</label>
+          <div class="input-with-icon">
+            <span>📧</span>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              class="input"
+              placeholder="you@dayflow.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="password">Password</label>
+          <div class="input-with-icon">
+            <span>🔒</span>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              class="input"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-footer-row">
+          <label class="remember-me">
+            <input type="checkbox" />
+            <span>Remember this device</span>
+          </label>
+          <button type="button" class="link-button">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="btn-primary full-width">
+          Continue with email
+        </button>
+      </form>
+
+      <div class="divider">
+        <span>or quick access</span>
+      </div>
+
+      <!-- Role shortcuts -->
+      <div class="auth-quick-grid">
+        <button type="button" onclick="startSession('employee')" class="quick-card">
+          <div class="quick-icon">👤</div>
+          <div>
+            <p class="quick-title">Employee Portal</p>
+            <p class="quick-text">View shifts, leaves and payslips.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="startSession('admin')" class="quick-card admin">
+          <div class="quick-icon">🛡️</div>
+          <div>
+            <p class="quick-title">Admin Portal</p>
+            <p class="quick-text">Approve leave and track headcount.</p>
+          </div>
+        </button>
+      </div>
+
+      <footer class="auth-footer">
+        <p>
+          Having trouble? Reach HR at
+          <span class="accent">hr@dayflow.com</span>
+        </p>
+      </footer>
+    </section>
+
+    <section class="auth-side">
+      <div class="side-card">
+        <p class="side-chip">Live snapshot</p>
+        <h2>Today at Dayflow</h2>
+        <ul>
+          <li><span class="dot green"></span> 96% employees present</li>
+          <li><span class="dot amber"></span> 12 leave requests pending</li>
+          <li><span class="dot blue"></span> Next payroll on 31 Oct</li>
+        </ul>
+      </div>
+      <p class="side-caption">
+        Designed for fast‑moving HR teams and employees who simply want things to
+        <span class="accent">just work</span>.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

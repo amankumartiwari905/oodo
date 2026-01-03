@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payroll - Dayflow HRMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1 class="logo">DAYFLOW <span class="accent">HRMS</span></h1>
+      <div id="userIndicator" class="badge-pill">
+        Logged in as: <span id="activeRole"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-profile">
+        <div class="avatar-circle">JD</div>
+        <h3 id="roleTitle" class="sidebar-role"></h3>
+        <p class="sidebar-helper">View salary details securely.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-btn">📊 Overview</a>
+        <a href="attendance.html" class="sidebar-btn">📅 Attendance</a>
+        <a href="leave.html" class="sidebar-btn">✉️ Leave</a>
+        <a href="payroll.html" class="sidebar-btn active">💰 Payroll</a>
+      </nav>
+
+      <button id="signOut" class="sidebar-signout">Sign out</button>
+    </aside>
+
+    <main class="main-content">
+      <section>
+        <h2 class="section-title">Payroll details</h2>
+
+        <article class="card payroll-card">
+          <header class="payroll-header">
+            <div>
+              <p class="muted-small">Earnings slip</p>
+              <p class="payroll-period">Oct 2024</p>
+            </div>
+            <span class="badge-pill small">₹ · INR</span>
+          </header>
+
+          <div class="payroll-body">
+            <div class="payroll-row">
+              <span>Basic pay</span>
+              <span class="mono">₹25,000</span>
+            </div>
+            <div class="payroll-row">
+              <span>Allowances</span>
+              <span class="mono">₹5,000</span>
+            </div>
+            <div class="payroll-row">
+              <span>Deductions</span>
+              <span class="mono">₹0</span>
+            </div>
+          </div>
+
+          <footer class="payroll-footer">
+            <span class="payroll-net-label">Net salary</span>
+            <span class="payroll-net mono">₹30,000</span>
+          </footer>
+
+          <button class="action-btn full mt-md">
+            📥 Download PDF slip
+          </button>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

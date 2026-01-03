@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Dayflow HRMS</title>
+
+  <!-- Tailwind (optional) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Your custom styles and JS -->
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1 class="logo">DAYFLOW <span class="accent">HRMS</span></h1>
+      <!-- hidden until user actually logs in -->
+      <div id="userIndicator" class="badge-pill hidden">
+        Logged in as: <span id="activeRole"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-profile">
+        <div class="avatar-circle">JD</div>
+        <h3 id="roleTitle" class="sidebar-role"></h3>
+        <p class="sidebar-helper">Quick snapshot of your workday.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-btn active">📊 Overview</a>
+        <a href="attendance.html" class="sidebar-btn">📅 Attendance</a>
+        <a href="leave.html" class="sidebar-btn">✉️ Leave</a>
+        <a href="payroll.html" class="sidebar-btn">💰 Payroll</a>
+      </nav>
+
+      <button id="signOut" class="sidebar-signout">Sign out</button>
+    </aside>
+
+    <main class="main-content">
+      <section>
+        <h2 class="section-title">Today at a glance</h2>
+
+        <div class="grid-4">
+          <article class="card kpi-card">
+            <p class="kpi-label">My profile</p>
+            <p class="kpi-value">John Doe</p>
+            <p class="kpi-meta">Product Engineer · Hyderabad</p>
+          </article>
+
+          <article class="card kpi-card">
+            <p class="kpi-label">Work hours</p>
+            <p class="kpi-value">160h</p>
+            <p class="kpi-meta">This month target</p>
+          </article>
+
+          <article class="card kpi-card">
+            <p class="kpi-label">Leave balance</p>
+            <p class="kpi-value accent">12 days</p>
+            <p class="kpi-meta">Including casual & sick</p>
+          </article>
+
+          <article class="card kpi-card">
+            <p class="kpi-label">Next payday</p>
+            <p class="kpi-value">31 Oct</p>
+            <p class="kpi-meta">Processed via payroll</p>
+          </article>
+        </div>
+
+        <div class="grid-2 mt-lg">
+          <article class="card">
+            <h3 class="card-title">Attendance summary</h3>
+            <p class="card-text">
+              You are currently <span class="status-badge present">Present</span>
+              and clocked in for <strong>3h 24m</strong> today.
+            </p>
+            <ul class="bullet-list">
+              <li>On‑time arrivals this week: <strong>4 / 5</strong></li>
+              <li>Average daily hours: <strong>8.2h</strong></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Upcoming leaves</h3>
+            <ul class="timeline">
+              <li>
+                <span class="timeline-dot"></span>
+                <div>
+                  <p class="timeline-title">Diwali vacation</p>
+                  <p class="timeline-meta">Nov 01 – Nov 03 · Approved</p>
+                </div>
+              </li>
+              <li>
+                <span class="timeline-dot pending"></span>
+                <div>
+                  <p class="timeline-title">Personal leave</p>
+                  <p class="timeline-meta">Dec 10 · Pending approval</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

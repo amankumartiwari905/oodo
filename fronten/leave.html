@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave Management - Dayflow HRMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1 class="logo">DAYFLOW <span class="accent">HRMS</span></h1>
+      <div id="userIndicator" class="badge-pill">
+        Logged in as: <span id="activeRole"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-profile">
+        <div class="avatar-circle">JD</div>
+        <h3 id="roleTitle" class="sidebar-role"></h3>
+        <p class="sidebar-helper">Plan time off with clarity.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-btn">📊 Overview</a>
+        <a href="attendance.html" class="sidebar-btn">📅 Attendance</a>
+        <a href="leave.html" class="sidebar-btn active">✉️ Leave</a>
+        <a href="payroll.html" class="sidebar-btn">💰 Payroll</a>
+      </nav>
+
+      <button id="signOut" class="sidebar-signout">Sign out</button>
+    </aside>
+
+    <main class="main-content">
+      <section>
+        <h2 class="section-title">Leave management</h2>
+
+        <div class="grid-2">
+          <!-- Employee side -->
+          <article id="employeeLeave" class="card">
+            <h3 class="card-title">Request new leave</h3>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Start date</label>
+                <input type="date" class="input" />
+              </div>
+              <div class="form-field">
+                <label>End date</label>
+                <input type="date" class="input" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Leave type</label>
+              <select class="input">
+                <option>Paid leave</option>
+                <option>Sick leave</option>
+                <option>Comp off</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>Reason (optional)</label>
+              <textarea rows="3" class="input"></textarea>
+            </div>
+
+            <button class="action-btn full">Submit request</button>
+          </article>
+
+          <!-- Admin side -->
+          <article id="adminLeave" class="card">
+            <div class="card-title-row">
+              <h3 class="card-title">Pending approvals</h3>
+              <span class="badge-pill small">Admin view</span>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="table-person">
+                        <div class="avatar-mini">AS</div>
+                        <span>Aman Singh</span>
+                      </div>
+                    </td>
+                    <td>Oct 10 – Oct 12</td>
+                    <td>
+                      <span class="status-badge pending">Pending</span>
+                    </td>
+                    <td class="text-right">
+                      <button class="action-btn xs success">Approve</button>
+                      <button class="action-btn xs danger">Reject</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
